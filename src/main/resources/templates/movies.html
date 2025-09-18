@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>View Movies</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        margin: 0;
+        padding: 20px;
+        color: #fff;
+        text-align: center;
+    }
+    table {
+        width: 90%;
+        margin: auto;
+        border-collapse: collapse;
+        background: #2f3640;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+    th, td {
+        padding: 15px;
+        border-bottom: 1px solid #444;
+    }
+    th {
+        background: #353b48;
+        color: #00a8ff;
+    }
+    td img {
+        border-radius: 8px;
+    }
+    button {
+        padding: 8px 15px;
+        margin: 3px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+    .edit {
+        background: #fbc531;
+        color: black;
+    }
+    .edit:hover {
+        background: #e1b12c;
+    }
+    .delete {
+        background: #e84118;
+        color: white;
+    }
+    .delete:hover {
+        background: #c23616;
+    }
+    .back {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #40739e;
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+    }
+    .back:hover {
+        background: #273c75;
+    }
+</style>
+</head>
+<body>
+    <h1>🎬 Movies</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Image</th>
+            <th>Description</th>
+            <th>Rating</th>
+            <th>Genre</th>
+            <th>Actor</th>
+            <th>Actress</th>
+            <th>Action</th>
+        </tr>
+        <tr th:each="m : ${movies}">
+            <td th:text="${m.name}"></td>
+            <td><img th:src="${m.imageUrl}" height="100px" width="100px"></td>
+            <td th:text="${m.description}"></td>
+            <td th:text="${m.ratings}"></td>
+            <td th:text="${m.genre}"></td>
+            <td th:text="${m.actor}"></td>
+            <td th:text="${m.actress}"></td>
+            <td>
+                <a th:href="'/edit?id='+${m.id}"><button class="edit">✏️ Edit</button></a>
+                <a th:href="'/delete?id='+${m.id}"><button class="delete">🗑 Delete</button></a>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <a href="/" class="back">⬅ Back</a>
+</body>
+</html>

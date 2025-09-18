@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Edit Movie Record</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        margin: 0;
+        padding: 0;
+        color: #fff;
+    }
+    .container {
+        margin: 50px auto;
+        width: 450px;
+        background: #1e272e;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+    h1 {
+        margin-bottom: 20px;
+    }
+    input, select {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #ff9f1a;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #e67e22;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Movie Record</h1>
+        <form action="/update-movie" method="post">
+            <input type="hidden" name="id" th:value="${movie.id}">
+            <input type="text" name="name" th:value="${movie.name}" placeholder="Movie Name"><br>
+            <input type="text" name="description" th:value="${movie.description}" placeholder="Description"><br>
+            <input type="text" name="imageUrl" th:value="${movie.imageUrl}" placeholder="Image URL"><br>
+            <input type="text" name="ratings" th:value="${movie.ratings}" placeholder="Rating"><br>
+            <input type="text" name="actor" th:value="${movie.actor}" placeholder="Actor"><br>
+            <input type="text" name="actress" th:value="${movie.actress}" placeholder="Actress"><br>
+            <select name="genre">
+                <option value="Action">Action</option>
+                <option value="Romance">Romance</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Tragedy">Tragedy</option>
+                <option value="Horror">Horror</option>
+            </select><br>
+            <button type="submit">Update Movie</button>
+        </form>
+    </div>
+</body>
+</html>

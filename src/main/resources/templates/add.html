@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Add Movie Record</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        margin: 0;
+        padding: 0;
+        color: #fff;
+    }
+    .container {
+        margin: 50px auto;
+        width: 400px;
+        background: #2c2c54;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+    h1 {
+        margin-bottom: 20px;
+    }
+    input, select {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #ff6b6b;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #ff4757;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add Movie Record</h1>
+        <form action="/add-movie" method="post">
+            <input type="text" name="name" placeholder="Movie Name" required><br>
+            <input type="text" name="description" placeholder="Description" required><br>
+            <input type="text" name="imageUrl" placeholder="Image URL"><br>
+            <input type="text" name="ratings" placeholder="Rating"><br>
+            <input type="text" name="actor" placeholder="Actor"><br>
+            <input type="text" name="actress" placeholder="Actress"><br>
+            <select name="genre" required>
+                <option value="" disabled selected>Select Genre</option>
+                <option value="Action">Action</option>
+                <option value="Romance">Romance</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Tragedy">Tragedy</option>
+                <option value="Horror">Horror</option>
+            </select><br>
+            <button type="submit">Add Movie</button>
+        </form>
+    </div>
+</body>
+</html>
